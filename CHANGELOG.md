@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-16
+
+### Changed
+
+- The README and the Laravel Core chapter said the answers target "Laravel 11 and later". They now name the current releases, Laravel 12 and 13, note that Laravel 13 needs PHP 8.3+, and explain that "Laravel 11+" in an answer marks the version that introduced a feature.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

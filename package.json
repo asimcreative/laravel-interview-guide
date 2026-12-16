@@ -1,6 +1,6 @@
 {
   "name": "laravel-interview-guide",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Laravel and PHP interview questions with concise answers and code examples, from junior to senior and lead level.",
   "private": true,
   "type": "module",

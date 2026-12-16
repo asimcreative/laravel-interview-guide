@@ -1,6 +1,6 @@
 # 3. Laravel Core
 
-How a Laravel application boots and handles a request: the container, providers, facades, middleware, routing and validation. Answers target Laravel 11 and later.
+How a Laravel application boots and handles a request: the container, providers, facades, middleware, routing and validation. Answers target Laravel 12 and 13; "Laravel 11+" marks features that arrived with the Laravel 11 skeleton.
 
 [Back to contents](../README.md#contents)
 
