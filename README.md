@@ -1,5 +1,7 @@
 # Laravel and PHP Interview Guide
 
+[![CI](https://github.com/asimcreative/laravel-interview-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-interview-guide/actions/workflows/ci.yml)
+
 Around 120 Laravel and PHP interview questions with **clear, concise answers and small code examples**, from junior to senior and lead level. Every answer is hidden in a collapsible block, so you can test yourself before you look.
 
 Answers target the current releases, **Laravel 12 and 13**, with **PHP 8.2+** (Laravel 13 needs PHP 8.3+) and MySQL 8 for the database chapter. They use the slim application skeleton that arrived in Laravel 11 (middleware, exceptions and routing configured in `bootstrap/app.php`, no Kernel files by default), so where an answer says "Laravel 11+", that is the version that introduced the feature.
