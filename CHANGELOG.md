@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- `npm test` now also checks that questions in each chapter are numbered 1, 2, 3... without gaps or repeats, that every question has a level tag, and that the question counts in the README (the contents table and every "N questions" total) match the chapters.
+
 ## [1.0.1] - 2026-12-16
 
 ### Changed

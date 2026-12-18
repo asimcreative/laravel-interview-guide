@@ -72,7 +72,7 @@ Open an issue or a pull request with a link to the relevant Laravel or PHP docum
 npm test
 ```
 
-`scripts/check.mjs` (Node 18+, no dependencies) verifies that every relative Markdown link resolves (including `#anchors` to headings), that every `<details>` has a matching `</details>` and a `<summary>`, and that every numbered question has exactly one answer block. It also prints the number of questions per chapter.
+`scripts/check.mjs` (Node 18+, no dependencies) verifies that every relative Markdown link resolves (including `#anchors` to headings), that every `<details>` has a matching `</details>` and a `<summary>`, that every numbered question has exactly one answer block, a level tag and the next number in sequence, and that the question counts in this README match the chapters. It also prints the number of questions per chapter.
 
 ## Contributing
 
