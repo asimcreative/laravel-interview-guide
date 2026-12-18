@@ -7,7 +7,11 @@
 // 2. Every <details> has a matching </details>, they are not nested, and each
 //    one contains a <summary>.
 // Fenced code blocks and inline code are ignored for both checks.
-// 3. In chapters, every numbered question (### 1. ...) has exactly one answer.
+// 3. In chapters, every numbered question (### 1. ...) has exactly one answer,
+//    questions are numbered 1, 2, 3... without gaps or repeats, and each one
+//    ends with a level tag (`Junior`, `Mid`, `Senior` or `Lead`).
+// 4. The question counts in the README (per chapter in the contents table,
+//    and every "N questions" total) match the chapters.
 // It also prints how many questions each chapter contains.
 
 import { readdir, readFile, stat } from 'node:fs/promises';
@@ -158,18 +162,50 @@ for (const file of files) {
   }
   if (open) problems.push(`${rel}:${open}: <details> is never closed`);
 
-  const questions = source.split('\n').filter((line) => /^###\s+\d+\.\s/.test(line)).length;
+  const questionLines = source.split('\n').filter((line) => /^###\s+\d+\.\s/.test(line));
+  const questions = questionLines.length;
   if (questions) questionCounts.push([rel, questions]);
+  questionLines.forEach((line, index) => {
+    const number = Number(line.match(/^###\s+(\d+)\./)[1]);
+    if (number !== index + 1) problems.push(`${rel}: question ${index + 1} is numbered ${number}`);
+    if (!/`(Junior|Mid|Senior|Lead)`\s*$/.test(line)) {
+      problems.push(`${rel}: question ${number} has no level tag (\`Junior\`, \`Mid\`, \`Senior\` or \`Lead\`)`);
+    }
+  });
   const answers = (text.match(/<details\b/gi) || []).length;
   if (questions && answers !== questions) {
     problems.push(`${rel}: ${questions} numbered questions but ${answers} <details> answers`);
   }
 }
 
+// 4. README counts
+const readmeFile = join(root, 'README.md');
+const readme = sources.get(readmeFile);
+const totalQuestions = questionCounts.reduce((sum, [, count]) => sum + count, 0);
+if (readme) {
+  const counts = new Map(questionCounts);
+  const listed = new Set();
+  for (const [, link, claimed] of readme.matchAll(/^\|[^|]*\|\s*\[[^\]]*\]\(([^)#\s]+)\)\s*\|\s*(\d+)\s*\|/gm)) {
+    const rel = relative(root, resolve(root, link)).replaceAll('\\', '/');
+    if (!counts.has(rel)) continue;
+    listed.add(rel);
+    if (Number(claimed) !== counts.get(rel)) {
+      problems.push(`README.md: the contents table lists ${claimed} questions for ${rel}, the chapter has ${counts.get(rel)}`);
+    }
+  }
+  for (const rel of counts.keys()) {
+    if (!listed.has(rel)) problems.push(`README.md: ${rel} is missing from the contents table`);
+  }
+  for (const [, claimed] of readme.matchAll(/\b(\d+) (?:Laravel and PHP interview )?questions\b/g)) {
+    if (Number(claimed) !== totalQuestions) {
+      problems.push(`README.md: says "${claimed} questions", the chapters have ${totalQuestions}`);
+    }
+  }
+}
+
 console.log('Questions per chapter:');
 for (const [rel, count] of questionCounts) console.log(`  ${String(count).padStart(3)}  ${rel}`);
-const total = questionCounts.reduce((sum, [, count]) => sum + count, 0);
-console.log(`  ${String(total).padStart(3)}  total\n`);
+console.log(`  ${String(totalQuestions).padStart(3)}  total\n`);
 
 console.log(`Checked ${files.length} Markdown files, ${linkCount} relative links, ${detailsCount} <details> blocks.`);
 if (problems.length) {
