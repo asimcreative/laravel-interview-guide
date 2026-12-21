@@ -13,6 +13,8 @@ CSRF, XSS, SQL injection, mass assignment, authorization, rate limiting and safe
 
 Cross-site request forgery tricks a logged-in user's browser into sending a state-changing request to your site. Laravel's CSRF middleware (part of the `web` group) rejects `POST`, `PUT`, `PATCH` and `DELETE` requests whose token does not match the one stored in the user's session, with a **419** response.
 
+Laravel 13 renamed the middleware to `PreventRequestForgery` and checks the request's origin first. Modern browsers send a `Sec-Fetch-Site` header that page scripts cannot change. When it says `same-origin`, the request passes without a token. In every other case (another site, a subdomain, or an old browser that does not send the header) Laravel falls back to the token check, so keep `@csrf` in your forms.
+
 ```blade
 <form method="POST" action="{{ route('orders.cancel', $order) }}">
     @csrf
@@ -23,7 +25,8 @@ Cross-site request forgery tricks a logged-in user's browser into sending a stat
 
 - For JavaScript requests, send the token in an `X-CSRF-TOKEN` header (from a `<meta name="csrf-token">` tag), or rely on the `XSRF-TOKEN` cookie that Axios sends back automatically as `X-XSRF-TOKEN`.
 - Session cookies default to `SameSite=Lax`, which adds another layer of protection.
-- Exclude third-party webhooks in Laravel 11+ with `$middleware->validateCsrfTokens(except: ['webhooks/*'])` in `bootstrap/app.php`, and verify their signatures instead.
+- Exclude third-party webhooks in `bootstrap/app.php` with `$middleware->preventRequestForgery(except: ['webhooks/*'])` in Laravel 13, or `$middleware->validateCsrfTokens(except: ['webhooks/*'])` in Laravel 11 and 12 (deprecated in 13, but still working). Verify their signatures instead.
+- Laravel 13 can also rely on the origin alone: `$middleware->preventRequestForgery(originOnly: true)`. There is no token fallback then, and a refused request gets a **403** instead of a 419. Add `allowSameSite: true` to accept requests from your own subdomains.
 - Stateless token-authenticated API routes do not use CSRF tokens. Sanctum's cookie-based SPA authentication does.
 
 </details>

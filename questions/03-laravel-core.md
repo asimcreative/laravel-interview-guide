@@ -94,7 +94,7 @@ There is no `app/Http/Kernel.php` any more. Middleware is configured in `bootstr
     $middleware->append(AddSecurityHeaders::class);              // global
     $middleware->web(append: [HandleInertiaRequests::class]);    // add to the web group
     $middleware->alias(['role' => EnsureUserHasRole::class]);    // short name
-    $middleware->validateCsrfTokens(except: ['webhooks/*']);     // CSRF exclusions
+    $middleware->preventRequestForgery(except: ['webhooks/*']);  // CSRF exclusions (validateCsrfTokens() in Laravel 11 and 12)
 })
 ```
 
