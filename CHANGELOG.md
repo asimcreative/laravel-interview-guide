@@ -7,6 +7,11 @@ All notable changes to this project are documented in this file. The format foll
 ### Added
 
 - `npm test` now also checks that questions in each chapter are numbered 1, 2, 3... without gaps or repeats, that every question has a level tag, and that the question counts in the README (the contents table and every "N questions" total) match the chapters.
+- Modern PHP, question 10 now covers PHP 8.5 (pipe operator, clone with, `array_first()`/`array_last()`, `#[\NoDiscard]`, the URI extension) and PHP 8.6 (partial function application, `clamp()`, `Time\Duration`), with the PHP versions Laravel 12 and 13 support.
+
+### Changed
+
+- Modern PHP, question 2 said a `readonly` property cannot have a default value. That is true only before PHP 8.6.
 
 ## [1.0.1] - 2026-12-16
 
