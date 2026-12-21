@@ -21,7 +21,7 @@ Answers target the current releases, **Laravel 12 and 13**, with **PHP 8.2+** (L
 | # | Chapter | Questions | Covers |
 | --- | --- | --- | --- |
 | 1 | [PHP Fundamentals](questions/01-php-fundamentals.md) | 12 | Comparison and types, strict types, interfaces vs abstract classes, traits, late static binding, magic methods, generators, closures, exceptions, autoloading, PSRs |
-| 2 | [Modern PHP (8.x)](questions/02-modern-php.md) | 10 | Enums, readonly, `match`, named arguments, constructor promotion, first-class callables, the type system, nullsafe, attributes, PHP 8.3 and 8.4 |
+| 2 | [Modern PHP (8.x)](questions/02-modern-php.md) | 10 | Enums, readonly, `match`, named arguments, constructor promotion, first-class callables, the type system, nullsafe, attributes, PHP 8.3 to 8.6 |
 | 3 | [Laravel Core](questions/03-laravel-core.md) | 12 | Request lifecycle, service container, providers, facades, middleware, the Laravel 11 skeleton, route model binding, form requests, config, exceptions, scheduler, lazy collections |
 | 4 | [Eloquent ORM](questions/04-eloquent.md) | 13 | Relationships, N+1 and eager loading, scopes, accessors and casts, events and observers, chunking and lazy loading, upserts, soft deletes, pivots, pagination |
 | 5 | [Queues and Jobs](questions/05-queues-jobs.md) | 8 | Dispatching, retries and backoff, idempotency and unique jobs, `afterCommit`, chains and batches, model serialization, workers in production, rate limiting |

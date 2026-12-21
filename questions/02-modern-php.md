@@ -1,6 +1,6 @@
 # 2. Modern PHP (8.x)
 
-Features from PHP 8.0 to 8.4 that show up in modern Laravel code and in interviews.
+Features from PHP 8.0 to 8.6 that show up in modern Laravel code and in interviews.
 
 [Back to contents](../README.md#contents)
 
@@ -46,7 +46,7 @@ In Laravel: cast an attribute with `'status' => OrderStatus::class`, validate wi
 <details>
 <summary>Show answer</summary>
 
-A `readonly` property (PHP 8.1) can be initialized **once**, from inside the class scope (since PHP 8.4 also from a child class, because readonly implies `protected(set)`), and never changed afterwards. It must be typed and cannot have a default value. A `readonly` class (PHP 8.2) makes every declared property readonly and forbids dynamic properties.
+A `readonly` property (PHP 8.1) can be initialized **once**, from inside the class scope (since PHP 8.4 also from a child class, because readonly implies `protected(set)`), and never changed afterwards. It must be typed, and before PHP 8.6 it cannot have a default value. A `readonly` class (PHP 8.2) makes every declared property readonly and forbids dynamic properties.
 
 ```php
 final readonly class Money
@@ -66,7 +66,7 @@ final readonly class Money
 They are ideal for value objects and DTOs. Two caveats:
 
 - Readonly is shallow: a readonly property holding an object (say a `Collection`) still lets you mutate that object.
-- Before PHP 8.3, `clone` could not change readonly properties ("wither" methods had to build a new instance). PHP 8.3 allows re-initializing them inside `__clone()`.
+- Before PHP 8.3, `clone` could not change readonly properties ("wither" methods had to build a new instance). PHP 8.3 allows re-initializing them inside `__clone()`, and PHP 8.5 adds `clone($this, ['amount' => 750])`.
 
 </details>
 
@@ -230,7 +230,7 @@ In the Laravel ecosystem you will see `#[ObservedBy(...)]` and `#[ScopedBy(...)]
 
 </details>
 
-### 10. What notable features arrived in PHP 8.3 and 8.4? `Senior`
+### 10. What notable features arrived in PHP 8.3 to 8.6? `Senior`
 
 <details>
 <summary>Show answer</summary>
@@ -262,7 +262,48 @@ class Product
 }
 ```
 
-Check your production PHP version and your Laravel version's minimum PHP requirement before using these.
+**PHP 8.5**
+
+- **Pipe operator** `|>`: passes the value on the left to the callable on the right, so nested calls read top to bottom.
+- **Clone with**: `clone($object, ['property' => $value])`, which makes "wither" methods on readonly classes one line.
+- `array_first()` and `array_last()` (`null` for an empty array).
+- `#[\NoDiscard]`: a warning when a caller ignores the return value; cast with `(void)` to ignore it on purpose.
+- A built-in URI extension with standards-compliant parsers, `Uri\Rfc3986\Uri` and `Uri\WhatWg\Url`.
+
+```php
+$slug = '  Blue Cotton Kurta '
+    |> trim(...)
+    |> strtolower(...)
+    |> (fn (string $s) => str_replace(' ', '-', $s));   // "blue-cotton-kurta"
+
+final readonly class Money
+{
+    public function __construct(public int $amount, public string $currency) {}
+
+    public function withAmount(int $amount): static
+    {
+        return clone($this, ['amount' => $amount]);
+    }
+}
+```
+
+**PHP 8.6**
+
+- **Partial function application**: a `?` placeholder creates a closure with the other arguments filled in. It pairs well with the pipe operator.
+- `clamp($value, $min, $max)`.
+- Readonly properties may have default values.
+- A `Time\Duration` class, and JSON error messages that include the location of the error.
+
+```php
+$slugify = str_replace(' ', '-', ?);
+$slugify('blue cotton kurta');   // "blue-cotton-kurta"
+
+$slug = '  Blue Cotton Kurta ' |> trim(...) |> strtolower(...) |> str_replace(' ', '-', ?);
+
+$perPage = clamp(500, 1, 100);   // 100
+```
+
+Check your production PHP version and the range your Laravel version supports before using these: Laravel 12 supports PHP 8.2 to 8.5, Laravel 13 supports PHP 8.3 to 8.6.
 
 </details>
 
