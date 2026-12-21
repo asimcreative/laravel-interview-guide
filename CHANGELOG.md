@@ -12,6 +12,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Changed
 
 - Modern PHP, question 2 said a `readonly` property cannot have a default value. That is true only before PHP 8.6.
+- Security, question 1 and Laravel Core now describe CSRF protection in Laravel 13: the `PreventRequestForgery` middleware, the `Sec-Fetch-Site` check before the token, `preventRequestForgery()` and its `originOnly` mode. They only showed `validateCsrfTokens()`, which Laravel 13 deprecates.
 
 ## [1.0.1] - 2026-12-16
 
