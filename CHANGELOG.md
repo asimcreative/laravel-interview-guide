@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- Events and Listeners: question 4 now warns that a subscriber placed in `app/Listeners` and also passed to `Event::subscribe()` runs every `handle*` method twice, and question 1 says discovery registers every public `handle*` method, not only `handle()`.
+
 ## [1.1.0] - 2026-12-21
 
 ### Added
