@@ -32,7 +32,7 @@ class NotifyWarehouse
 OrderPlaced::dispatch($order);   // or event(new OrderPlaced($order))
 ```
 
-Laravel 11+ **discovers listeners automatically**: any listener in `app/Listeners` whose `handle()` (or `__invoke()`) method type-hints an event is registered for that event. You can also register manually in `AppServiceProvider::boot()` with `Event::listen(OrderPlaced::class, NotifyWarehouse::class)`. Run `php artisan event:list` to see the map, and `event:cache` in production.
+Laravel 11+ **discovers listeners automatically**: in any class in `app/Listeners`, every public method whose name starts with `handle` (or is `__invoke`) and type-hints an event is registered for that event. You can also register manually in `AppServiceProvider::boot()` with `Event::listen(OrderPlaced::class, NotifyWarehouse::class)`. Run `php artisan event:list` to see the map, and `event:cache` in production.
 
 </details>
 
@@ -101,6 +101,8 @@ class OrderEventSubscriber
 // AppServiceProvider::boot()
 Event::subscribe(OrderEventSubscriber::class);
 ```
+
+**Watch out for double registration:** discovery also picks up `handle*` methods on subscribers. If this class lives in `app/Listeners` and you also call `Event::subscribe()`, each handler runs **twice** (two SMS messages, two audit rows). Keep subscribers outside the discovered directories (for example in `app/Subscribers`), or drop the manual `subscribe()` call and let discovery register the methods. Check with `php artisan event:list`.
 
 Use subscribers when one concern (say, analytics or audit logging) reacts to many events. Use individual listeners when each reaction is independent and may need its own queue settings.
 
